@@ -1,56 +1,57 @@
-# Apartment-Rental-Price-Tier-Prediction-using-Machine-Learning
-Predict whether an apartment rental listing falls into a low, medium, or high price tier based on property features.
+# Apartment Rental Price Tier Prediction
 
-## 1. Loading and Preprocessing
-The apartment rental dataset was sourced from the UCI Machine Learning Repository and a subset of 10,000 listings was used. Comprehensive preprocessing included:
+A supervised machine-learning project that classifies apartment rental listings into low, medium or high price tiers using listing and property features.
 
-- Removing or capping outliers for key numeric columns (`price`, `square_feet`, `bedrooms`, `bathrooms`)
-- Engineering features such as `amenities_count`, `room_density`, and `bed_bath_interaction`
-- One-hot encoding of categorical variables (`state`, `cityname`, `pets_allowed`, `fee`, etc.)
-- Scaling all numeric columns via standardization
-- Splitting data into 80% training and 20% test sets
+## Project workflow
 
-The resulting preprocessed training set contained 8,000 samples and 2000 features due to high-cardinality encodings.
+### 1. Dataset
+The project uses a 10,000-listing subset of an apartment rental dataset. The CSV file is stored in `Dataset/apartments_for_rent_classified_10K.csv`.
 
-## 2. Model Implementation
-Four classification algorithms were implemented to predict the "Low", "Medium", or "High" price tier:
+### 2. Preprocessing and feature engineering
+The documented workflow includes:
+- Handling outliers in price, square footage, bedroom and bathroom fields.
+- Creating features such as amenity count, room density and bedroom/bathroom interaction.
+- Encoding categorical listing and location fields.
+- Scaling numerical features.
+- Splitting the data into training and test sets.
 
-1. Logistic Regression
-2. Random Forest Classifier
-3. Support Vector Machine (SVM)
-4. K-Nearest Neighbors (KNN)
+### 3. Models
+The notebook compares four classifiers:
+- Logistic Regression
+- Random Forest
+- Support Vector Machine (SVM)
+- K-Nearest Neighbors (KNN)
 
-All models were trained on the processed training dataset.
+### 4. Evaluation
+The existing project report records accuracy and class-level F1 scores, with SVM reported as the best-performing model in that experiment. Refer to the notebook for the evaluation workflow and results.
 
-## 3. Model Evaluation
-Model performance was measured on the test set using Accuracy and the F1-score for each price tier, plus confusion matrices for qualitative insight.
+## Repository contents
+- `Final project.ipynb` — end-to-end analysis and modelling notebook.
+- `Dataset/apartments_for_rent_classified_10K.csv` — input dataset.
+- `README.md` — project summary and reported findings.
 
-| Model                | Accuracy | High F1 | Low F1 | Medium F1 |
-|----------------------|----------|---------|--------|-----------|
-| Logistic Regression  | 0.887    | 0.912   | 0.916  | 0.832     |
-| Random Forest        | 0.866    | 0.904   | 0.889  | 0.806     |
-| SVM                  | **0.943**| 0.956   | 0.957  | 0.915     |
-| KNN                  | 0.777    | 0.832   | 0.812  | 0.689     |
+## Requirements
+- Python 3
+- Jupyter Notebook
+- pandas and NumPy
+- Matplotlib and Seaborn
+- scikit-learn
 
-**Best Model:**  
-The Support Vector Machine (SVM) achieved the highest accuracy (94.3%) and provided the most balanced F1-scores across all classes. "Medium" price tier remained toughest to classify for all models.
+Install dependencies:
 
-## 4. Feature Importance Analysis
-Feature importances were determined via permutation importance on the best-performing SVM classifier:
+```bash
+python -m pip install notebook pandas numpy matplotlib seaborn scikit-learn
+```
 
-- Major contributing features: `square_feet`, `bathrooms`, `bedrooms`, `latitude`, `longitude`, specific city and state encodings, and `amenities_count`
+## Run the project
+1. Clone the repository.
+2. Start Jupyter from the project directory.
+3. Open `Final project.ipynb`.
+4. Ensure the dataset path points to the CSV in `Dataset/`.
+5. Run the notebook cells in order.
 
-## Summary Table
+## Methodology considerations
+When reproducing the experiment, check that preprocessing is fitted only on training data and then applied to the test data. This avoids information leakage. Re-evaluate model performance if the dataset, split, preprocessing or library versions change.
 
-| Step                  | Key Findings                                   |
-|-----------------------|------------------------------------------------|
-| Preprocessing         | Outliers handled, features engineered and encoded |
-| Best Model            | SVM (Accuracy = 0.943, strong F1 for all tiers)  |
-| Most Important Features | square_feet, bedrooms, bathrooms, location      |
-
-
-## Business Insights
-- Property size, bedroom/bath count, and precise location are the leading drivers of rental price tier
-- The SVM model enables highly effective and automated price tiering for large-scale listings
-- Transparent feature importance supports decision-making for owners and renters seeking value
-
+## License
+No license is currently specified. Check the dataset's original terms before redistribution.
